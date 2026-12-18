@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-wrap">
+  <section class="hero">
+    <svg class="hero-sculpture" viewBox="0 0 260 260" aria-hidden="true">
+      <defs>
+        <linearGradient id="azureSculptGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+          <stop offset="45%" stop-color="#6DD3F7" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#7AB4F9" stop-opacity="0.78" />
+        </linearGradient>
+        <radialGradient id="azureCoreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#E6F4F4" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#BBEBFB" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="145" cy="145" r="95" fill="url(#azureCoreGlow)" />
+      <path d="M145 45 C185 45, 215 80, 210 122 C205 164, 168 195, 128 190 C88 185, 62 148, 68 108 C74 68, 108 45, 145 45 Z" fill="url(#azureSculptGrad)" opacity="0.85" />
+      <ellipse cx="164" cy="126" rx="52" ry="34" transform="rotate(-24 164 126)" fill="#BBEBFB" opacity="0.78" />
+      <circle cx="152" cy="118" r="24" fill="#FFFFFF" opacity="0.82" />
+    </svg>
+
+    <span class="hero-floating-tag"><span class="brand-3d-badge"></span> {{ t.hero_pill }}</span>
+    <h1>{{ t.hero_title }} <span class="hero-script-accent">{{ t.hero_italic }}</span></h1>
+    <p>{{ t.hero_desc }}</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{{ url_for('protect') }}">{{ t.btn_protect }}</a>
+      <a class="btn btn-azure" href="{{ url_for('verify') }}">{{ t.btn_verify }}</a>
+    </div>
+  </section>
+</div>
+
+<section class="grid-3">
+  <div class="card card-ice">
+    <span class="card-spark">✦</span>
+    <span class="card-badge">{{ t.seal_1_tag }}</span>
+    <h3>{{ t.card_1_title }}</h3>
+    <p style="color: var(--ink-muted); margin-bottom: 0;">{{ t.card_1_desc }}</p>
+  </div>
+  <div class="card card-stagger-up">
+    <span class="card-spark">◈</span>
+    <span class="card-badge">{{ t.seal_2_tag }}</span>
+    <h3>{{ t.card_2_title }}</h3>
+    <p style="color: var(--ink-muted); margin-bottom: 0;">{{ t.card_2_desc }}</p>
+  </div>
+  <div class="card card-sky">
+    <span class="card-spark">✦</span>
+    <span class="card-badge">{{ t.seal_3_tag }}</span>
+    <h3>{{ t.card_3_title }}</h3>
+    <p style="color: var(--ink-muted); margin-bottom: 0;">{{ t.card_3_desc }}</p>
+  </div>
+</section>
+
+<section class="card">
+  <span class="card-spark">◈</span>
+  <h2>{{ t.registry_title }}</h2>
+
+  <form method="get" class="search-box">
+    <input type="text" name="q" value="{{ search_query }}" placeholder="{{ t.search_placeholder }}">
+  </form>
+
+  {% if certificates %}
+    {% for cert in certificates %}
+      <div class="cert-item">
+        <div>
+          <strong style="font-size: 1.04rem;">{{ cert.title }}</strong> · <span class="mono">{{ cert.cert_id }}</span>
+          {% if cert.conflict_flag %}
+            <span class="tag-conflict">{{ t.conflict_badge }}</span>
+          {% endif %}
+          <br>
+          <small style="color: var(--ink-muted);">
+            {{ t.author_label }}: {{ cert.author_name }} · {{ t.license_label }}: {{ cert.license_type }}
+            {% if cert.derived_from %} · {{ t.derived_label }}: <span class="mono">{{ cert.derived_from }}</span>{% endif %}
+          </small>
+        </div>
+        <a class="btn btn-azure" href="{{ url_for('certificate_detail', cert_id=cert.cert_id) }}">{{ t.open_btn }}</a>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p style="color: var(--ink-muted); margin-bottom: 0;">{{ t.registry_empty }}</p>
+  {% endif %}
+</section>
+
+<section class="card" style="margin-top: 24px;">
+  <span class="card-spark">✦</span>
+  <h3>{{ t.events_title }}</h3>
+  {% if events %}
+    <ul class="event-list">
+      {% for ev in events %}
+        <li class="event-item"><span class="mono">[{{ ev.event_type }}]</span> {{ ev.details }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p style="color: var(--ink-muted); margin-bottom: 0;">{{ t.events_empty }}</p>
+  {% endif %}
+</section>
+{% endblock %}

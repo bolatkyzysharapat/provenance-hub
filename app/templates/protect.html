@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card card-ice">
+  <span class="card-spark">✦</span>
+  <span class="card-badge">{{ t.seal_1_tag }} · {{ t.nav_protect }}</span>
+  <h1>{{ t.protect_title }}</h1>
+
+  <form method="post" enctype="multipart/form-data">
+    <div class="field">
+      <label for="title">{{ t.field_title }}</label>
+      <input id="title" name="title" type="text" required>
+    </div>
+
+    <div class="field">
+      <label for="author_name">{{ t.field_author }}</label>
+      <input id="author_name" name="author_name" type="text" required>
+    </div>
+
+    <div class="field">
+      <label for="license_type">{{ t.field_license }}</label>
+      <select id="license_type" name="license_type">
+        <option value="All Rights Reserved">{{ t.license_all_rights }}</option>
+        <option value="Creative Commons BY 4.0">{{ t.license_cc_by }}</option>
+        <option value="Commercial Use">{{ t.license_commercial }}</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="strategy">{{ t.field_strategy }}</label>
+      <select id="strategy" name="strategy">
+        <option value="provenance_tag">{{ t.strategy_tag }}</option>
+        <option value="quick_hash">{{ t.strategy_hash }}</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="derived_from">{{ t.field_derived }}</label>
+      <input id="derived_from" name="derived_from" type="text" placeholder="CP-1234ABCD">
+    </div>
+
+    <div class="field">
+      <label for="file">{{ t.field_file }}</label>
+      <input id="file" name="file" type="file" required>
+    </div>
+
+    <button class="btn btn-primary" type="submit">{{ t.submit_protect }}</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{ current_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t.brand }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="orb orb-azure"></div>
+    <div class="orb orb-periwinkle"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="geo-ring"></div>
+    <div class="geo-dot"></div>
+  </div>
+
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-3d-badge"></span>
+        <span>{{ t.brand }}</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-item" href="{{ url_for('index') }}">{{ t.nav_registry }}</a>
+        <a class="nav-item" href="{{ url_for('protect') }}">{{ t.nav_protect }}</a>
+        <a class="nav-item" href="{{ url_for('verify') }}">{{ t.nav_verify }}</a>
+        <span class="lang-switch">
+          <a class="lang-btn {% if current_lang == 'en' %}active{% endif %}" href="{{ url_for('set_lang', lang='en') }}">EN</a>
+          <a class="lang-btn {% if current_lang == 'ru' %}active{% endif %}" href="{{ url_for('set_lang', lang='ru') }}">RU</a>
+        </span>
+      </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for _, msg in messages %}
+          <div class="flash">✦ {{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+
+  <script>
+    function copyHash(elementId, btnEl, copiedLabel) {
+      const target = document.getElementById(elementId);
+      if (!target) return;
+      navigator.clipboard.writeText(target.innerText).then(() => {
+        const original = btnEl.dataset.defaultLabel || btnEl.innerText;
+        btnEl.dataset.defaultLabel = original;
+        btnEl.innerText = copiedLabel;
+        setTimeout(() => { btnEl.innerText = original; }, 1400);
+      });
+    }
+  </script>
+</body>
+</html>

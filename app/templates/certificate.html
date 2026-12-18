@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card card-ice">
+  <span class="card-spark">✦</span>
+  <span class="card-badge">{{ t.seal_1_tag }} · {{ cert.asset_type | upper }}</span>
+  <h1>
+    {{ t.cert_heading }} <span class="mono">{{ cert.cert_id }}</span>
+    {% if cert.conflict_flag %}
+      <span class="tag-conflict">{{ t.conflict_badge }}</span>
+    {% endif %}
+  </h1>
+
+  <div class="meta-grid">
+    <div class="meta-box">
+      <span class="meta-label">{{ t.cert_title }}</span>
+      <strong>{{ cert.title }}</strong>
+    </div>
+    <div class="meta-box">
+      <span class="meta-label">{{ t.author_label }}</span>
+      <strong>{{ cert.author_name }}</strong>
+    </div>
+    <div class="meta-box">
+      <span class="meta-label">{{ t.license_label }}</span>
+      <strong>{{ cert.license_type }}</strong>
+    </div>
+    <div class="meta-box">
+      <span class="meta-label">{{ t.cert_created }}</span>
+      <strong>{{ cert.created_at }}</strong>
+    </div>
+    {% if cert.derived_from %}
+      <div class="meta-box">
+        <span class="meta-label">{{ t.derived_label }}</span>
+        <a href="{{ url_for('certificate_detail', cert_id=cert.derived_from) }}"><span class="mono">{{ cert.derived_from }}</span></a>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="hash-row">
+    <strong>{{ t.cert_orig_hash }}:</strong>
+    <span id="origHash" class="mono">{{ cert.original_sha256 }}</span>
+    <button type="button" class="btn btn-glass btn-sm" onclick="copyHash('origHash', this, '{{ t.copied_btn }}')">{{ t.copy_btn }}</button>
+  </div>
+
+  <div class="hash-row">
+    <strong>{{ t.cert_prot_hash }}:</strong>
+    <span id="protHash" class="mono">{{ cert.protected_sha256 }}</span>
+    <button type="button" class="btn btn-glass btn-sm" onclick="copyHash('protHash', this, '{{ t.copied_btn }}')">{{ t.copy_btn }}</button>
+  </div>
+
+  <div class="btn-row" style="margin-top: 20px;">
+    <a class="btn btn-primary" href="{{ url_for('download_protected', filename=cert.protected_filename) }}">{{ t.download_btn }}</a>
+  </div>
+</section>
+
+<section class="card" style="margin-top: 24px;">
+  <span class="card-spark">◈</span>
+  <h3>{{ t.cmd_title }}</h3>
+  <form method="post" action="{{ url_for('update_license', cert_id=cert.cert_id) }}" class="btn-row">
+    <select name="license_type" style="padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(11, 37, 69, 0.15); background: rgba(255, 255, 255, 0.95);">
+      <option value="All Rights Reserved">{{ t.license_all_rights }}</option>
+      <option value="Creative Commons BY 4.0">{{ t.license_cc_by }}</option>
+      <option value="Commercial Use">{{ t.license_commercial }}</option>
+    </select>
+    <button class="btn btn-azure" type="submit">{{ t.btn_update_license }}</button>
+  </form>
+
+  <div class="btn-row" style="margin-top: 12px;">
+    <form method="post" action="{{ url_for('undo_action', cert_id=cert.cert_id) }}">
+      <button class="btn btn-glass" type="submit">{{ t.btn_undo }}</button>
+    </form>
+
+    <form method="post"
+          action="{{ url_for('delete_certificate', cert_id=cert.cert_id) }}"
+          onsubmit="return confirm('{{ t.confirm_delete }}');">
+      <button class="btn btn-glass" type="submit">{{ t.btn_delete }}</button>
+    </form>
+  </div>
+
+  <h4 style="margin-top: 24px; margin-bottom: 10px;">{{ t.history_title }}</h4>
+  <ul class="event-list">
+    {% for item in cert.history %}
+      <li class="event-item">{{ item }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

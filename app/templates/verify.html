@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card card-stagger-up">
+  <span class="card-spark">◈</span>
+  <span class="card-badge">{{ t.seal_2_tag }} · {{ t.nav_verify }}</span>
+  <h1>{{ t.verify_title }}</h1>
+  <p style="color: var(--ink-muted);">{{ t.verify_desc }}</p>
+
+  <form method="post" enctype="multipart/form-data">
+    <div class="field">
+      <label for="file">{{ t.field_file }}</label>
+      <input id="file" name="file" type="file" required>
+    </div>
+    <button class="btn btn-primary" type="submit">{{ t.submit_verify }}</button>
+  </form>
+</section>
+
+{% if result %}
+<section class="card" style="margin-top: 24px;">
+  <span class="card-spark">✦</span>
+  <div class="status-banner">
+    <span class="card-badge">{{ result.status }}</span>
+    <h2 style="margin-bottom: 8px;">{{ t["status_" ~ result.status] }}</h2>
+    <p style="margin-top: 0; color: var(--ink-muted);">{{ t["msg_" ~ result.status] }}</p>
+
+    <div class="hash-row">
+      <strong>SHA-256:</strong>
+      <span id="verifyHash" class="mono">{{ result.uploaded_sha256 }}</span>
+      <button type="button" class="btn btn-glass btn-sm" onclick="copyHash('verifyHash', this, '{{ t.copied_btn }}')">{{ t.copy_btn }}</button>
+    </div>
+
+    {% if result.diff_summary %}
+      <div class="meta-box" style="margin-top: 12px;">
+        <span class="meta-label">{{ t.diff_label }}</span>
+        <span>{{ result.diff_summary }}</span>
+      </div>
+    {% endif %}
+
+    {% if result.ai_signal %}
+      <div class="meta-box" style="margin-top: 12px;">
+        <span class="meta-label">{{ t.ai_label }}</span>
+        <strong>{{ result.ai_signal.level }} ({{ result.ai_signal.score }}%)</strong> —
+        <span style="color: var(--ink-muted);">{{ result.ai_signal.note }}</span>
+      </div>
+    {% endif %}
+
+    {% if result.near_matches %}
+      <div class="meta-box" style="margin-top: 12px;">
+        <span class="meta-label">{{ t.near_dup_label }}</span>
+        <ul class="event-list" style="margin-top: 8px;">
+          {% for match in result.near_matches %}
+            <li class="event-item">
+              <a href="{{ url_for('certificate_detail', cert_id=match.cert.cert_id) }}">{{ match.cert.cert_id }}</a>
+              — {{ match.cert.title }} ({{ match.similarity }}%)
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if result.certificate %}
+      <p style="margin-bottom: 0; margin-top: 14px;">
+        <strong>{{ t.cert_heading }}:</strong>
+        <a href="{{ url_for('certificate_detail', cert_id=result.certificate.cert_id) }}">{{ result.certificate.cert_id }}</a>
+        — {{ result.certificate.title }} ({{ result.certificate.author_name }})
+      </p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
